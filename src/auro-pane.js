@@ -215,7 +215,9 @@ export class AuroPane extends LitElement {
       },
     };
 
-    const parsedDate = this.isoDateString();
+    // auro-datetime reads a plain yyyy-mm-dd value as a calendar date, so the
+    // pane shows the same day in every time zone.
+    const dateValue = this.isoDateString().slice(0, "yyyy-mm-dd".length);
 
     return html`
       <button
@@ -224,11 +226,11 @@ export class AuroPane extends LitElement {
         tabindex="${ifDefined(this.tabIndex ? this.tabIndex : undefined)}"
         aria-hidden="${ifDefined(this.ariaHidden ? "true" : undefined)}">
         <span class="${classMap(variantClasses.dayOfTheWeek)}">
-          <${this.datetimeTag} type="weekday" weekday="short" utc="${parsedDate}"></${this.datetimeTag}>
+          <${this.datetimeTag} type="weekday" weekday="short" value="${dateValue}"></${this.datetimeTag}>
         </span>
         <span class="${classMap(variantClasses.date)}">
-          <${this.datetimeTag} type="month" weekday="short" utc="${parsedDate}"></${this.datetimeTag}>
-          <${this.datetimeTag} type="day" utc="${parsedDate}"></${this.datetimeTag}>
+          <${this.datetimeTag} type="month" month="short" value="${dateValue}"></${this.datetimeTag}>
+          <${this.datetimeTag} type="day" value="${dateValue}"></${this.datetimeTag}>
         </span>
         ${this.getPrice(variantClasses.price)}
       </button>
