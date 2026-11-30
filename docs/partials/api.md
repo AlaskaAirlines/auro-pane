@@ -20,7 +20,7 @@
 
 ### ARIA hidden
 
-Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
+Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. Only a bare `aria-hidden` or `aria-hidden="true"` hides it; any other value, such as `false`, leaves it visible. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/aria-hidden.html) -->

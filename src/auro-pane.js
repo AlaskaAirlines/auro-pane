@@ -71,15 +71,24 @@ export class AuroPane extends LitElement {
   static get properties() {
     return {
       /**
-       * Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
+       * Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. Only a bare `aria-hidden` or `aria-hidden="true"` hides it; any other value, such as `false`, leaves it visible. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
        */
       ariaHidden: {
         type: Boolean,
         attribute: "aria-hidden",
-        // Unlike a plain Boolean attribute, aria-hidden="false" means "not hidden" in ARIA.
+        // Only "true" or a bare attribute hides the pane. Any other value, such as
+        // "false" or a framework's "undefined", leaves it visible, because hiding
+        // content by mistake is worse for screen reader users than exposing it.
+        // ARIA treats a bare attribute as not hidden; it hides here for backward
+        // compatibility with the documented <auro-pane aria-hidden> usage.
         converter: {
-          fromAttribute: (value) =>
-            value !== null && value.trim().toLowerCase() !== "false",
+          fromAttribute: (value) => {
+            if (value === null) {
+              return false;
+            }
+            const normalized = value.trim().toLowerCase();
+            return normalized === "" || normalized === "true";
+          },
         },
       },
 
