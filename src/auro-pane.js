@@ -71,7 +71,7 @@ export class AuroPane extends LitElement {
   static get properties() {
     return {
       /**
-       * Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. When using it, also set `tabindex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
+       * Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
        */
       ariaHidden: {
         type: Boolean,
@@ -110,9 +110,16 @@ export class AuroPane extends LitElement {
       sm: { type: Boolean },
 
       /**
-       * Sets the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). A value of `0` isn't currently passed to the inner button.
+       * Deprecated: Use `tIndex` instead.
+       * Sets the pane's position in the keyboard tab order, but a value of `0` or higher also makes `<auro-pane>` itself a separate, unlabeled tab stop. A value of `0` isn't currently passed to the inner button.
+       * @deprecated Use `tIndex` instead.
        */
       tabIndex: { type: Number },
+
+      /**
+       * Sets the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). Use it instead of `tabindex`, so keyboard users reach each pane only once.
+       */
+      tIndex: { type: Number },
     };
   }
 
@@ -243,11 +250,20 @@ export class AuroPane extends LitElement {
     // pane shows the same day in every time zone.
     const dateValue = this.isoDateString().slice(0, "yyyy-mm-dd".length);
 
+    // tIndex wins, including 0. The deprecated tabIndex keeps its old behavior,
+    // which skips 0.
+    let buttonTabIndex;
+    if (Number.isFinite(this.tIndex)) {
+      buttonTabIndex = this.tIndex;
+    } else if (this.tabIndex) {
+      buttonTabIndex = this.tabIndex;
+    }
+
     return html`
       <button
         class="${classMap(variantClasses.button)}"
         ?disabled="${this.disabled}"
-        tabindex="${ifDefined(this.tabIndex ? this.tabIndex : undefined)}"
+        tabindex="${ifDefined(buttonTabIndex)}"
         aria-hidden="${ifDefined(this.ariaHidden ? "true" : undefined)}">
         <span class="${classMap(variantClasses.dayOfTheWeek)}">
           <${this.datetimeTag} type="weekday" weekday="short" value="${dateValue}"></${this.datetimeTag}>

@@ -20,7 +20,7 @@
 
 ### ARIA hidden
 
-Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. When using it, also set `tabindex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
+Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/aria-hidden.html) -->
@@ -103,9 +103,11 @@ Marks the pane as the chosen date by filling it with the highlight color. Screen
 
 Deprecated: Remove `sm`, because it no longer changes the pane.
 
-### Tab index
+### Tab order
 
-Sets the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). A value of `0` isn't currently passed to the inner button.
+Use `tIndex` to set the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`).
+
+Deprecated: Use `tIndex` instead of `tabindex`. A `tabindex` of `0` or higher also makes `<auro-pane>` itself a separate, unlabeled tab stop, so keyboard users reach the pane twice.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/tabindex.html) -->
