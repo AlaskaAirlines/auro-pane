@@ -71,7 +71,7 @@ export class AuroPane extends LitElement {
   static get properties() {
     return {
       /**
-       * Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. Only a bare `aria-hidden` or `aria-hidden="true"` hides it; any other value, such as `false`, leaves it visible. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
+       * Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. Only a bare `aria-hidden` or a value of `true` (ignoring letter case and surrounding spaces) hides it; any other value, such as `false`, leaves it visible. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
        */
       ariaHidden: {
         type: Boolean,
@@ -120,7 +120,7 @@ export class AuroPane extends LitElement {
 
       /**
        * Deprecated: Use `tIndex` instead.
-       * Sets the pane's position in the keyboard tab order, but a value of `0` or higher also makes `<auro-pane>` itself a separate, unlabeled tab stop. A value of `0` isn't currently passed to the inner button.
+       * Sets the pane's position in the keyboard tab order, but setting the `tabindex` attribute to `0` or higher also makes `<auro-pane>` itself a separate, unlabeled tab stop. A value of `0` isn't currently passed to the inner button.
        * @deprecated Use `tIndex` instead.
        */
       tabIndex: { type: Number },
