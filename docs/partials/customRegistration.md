@@ -6,4 +6,4 @@ import { AuroPane } from '@aurodesignsystem/auro-pane/class';
 AuroPane.register('custom-pane');
 ```
 
-This will create a new custom element `<custom-pane>` that behaves exactly like `<auro-pane>`, allowing both to coexist on the same page without interfering with each other.
+This creates a custom element, `<custom-pane>`, that works exactly like `<auro-pane>`, so both can be on the same page without interfering with each other.
