@@ -76,6 +76,11 @@ export class AuroPane extends LitElement {
       ariaHidden: {
         type: Boolean,
         attribute: "aria-hidden",
+        // Unlike a plain Boolean attribute, aria-hidden="false" means "not hidden" in ARIA.
+        converter: {
+          fromAttribute: (value) =>
+            value !== null && value.trim().toLowerCase() !== "false",
+        },
       },
 
       /**

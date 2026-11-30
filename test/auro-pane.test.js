@@ -88,6 +88,25 @@ describe("auro-pane", () => {
     expect(button.hasAttribute("tabindex")).to.be.false;
     expect(button.hasAttribute("aria-hidden")).to.be.false;
   });
+
+  it("doesn't hide the inner button when aria-hidden is false", async () => {
+    const el = await fixture(html`
+      <auro-pane date="2020-09-09" aria-hidden="false"></auro-pane>
+    `);
+
+    const button = el.shadowRoot.querySelector("button");
+    expect(el.ariaHidden).to.be.false;
+    expect(button.hasAttribute("aria-hidden")).to.be.false;
+  });
+
+  it("hides the inner button when aria-hidden has no value", async () => {
+    const el = await fixture(html`
+      <auro-pane date="2020-09-09" aria-hidden></auro-pane>
+    `);
+
+    const button = el.shadowRoot.querySelector("button");
+    expect(button.getAttribute("aria-hidden")).to.equal("true");
+  });
 });
 
 function getButtonText(el) {
