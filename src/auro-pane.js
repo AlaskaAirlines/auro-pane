@@ -23,7 +23,24 @@ import tokensCss from "./styles/tokens.scss";
 
 // See https://git.io/JJ6SJ for "How to document your components using JSDoc"
 /**
- * The `auro-pane` element displays shoulder date information.
+ * A button that shows a date and an optional price, so people can compare and choose nearby travel dates.
+ *
+ * **Key capabilities**
+ * - **Shows a price**: Set `price` to show a fare below the date, such as `$500`.
+ * - **Marks the chosen date**: Set `selected` to fill the pane with the highlight color.
+ * - **Turns off dates people can't choose**: Set `disabled` to mute the pane and stop it from being clicked.
+ *
+ * @example
+ * <auro-pane date="2025-09-20" price="$500"></auro-pane>
+ *
+ * @summary A date button with an optional price, for comparing and choosing nearby travel dates.
+ * @cssprop --ds-auro-pane-border-color - Color of the pane's border. Doesn't currently apply when the pane is selected or has focus.
+ * @cssprop --ds-auro-pane-boxshadow-color - Color of the inner ring shown when a selected pane has focus.
+ * @cssprop --ds-auro-pane-container-color - Background color of the pane. Doesn't currently apply when the pane is hovered, selected, or disabled.
+ * @cssprop --ds-auro-pane-day-of-week-text-color - Text color of the day of the week. Doesn't currently apply when the pane is selected or disabled.
+ * @cssprop --ds-auro-pane-date-text-color - Text color of the month and day. Doesn't currently apply when the pane is selected or disabled.
+ * @cssprop --ds-auro-pane-price-text-color - Text color of the price. Doesn't currently apply when the pane is selected or disabled.
+ * @cssprop --ds-auro-pane-price-empty-text-color - Text color of the `--` shown when `price` is empty. Doesn't currently apply when the pane is selected or disabled.
  * @customElement auro-pane
  */
 export class AuroPane extends LitElement {
@@ -54,42 +71,64 @@ export class AuroPane extends LitElement {
   static get properties() {
     return {
       /**
-       * Sets aria-hidden="true" on the inner button.
+       * Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. Only a bare `aria-hidden` or a value of `true` (ignoring letter case and surrounding spaces) hides it; any other value, such as `false`, leaves it visible. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
        */
       ariaHidden: {
         type: Boolean,
         attribute: "aria-hidden",
+        // Only "true" or a bare attribute hides the pane. Any other value, such as
+        // "false" or a framework's "undefined", leaves it visible, because hiding
+        // content by mistake is worse for screen reader users than exposing it.
+        // ARIA treats a bare attribute as not hidden; it hides here for backward
+        // compatibility with the documented <auro-pane aria-hidden> usage.
+        converter: {
+          fromAttribute: (value) => {
+            if (value === null) {
+              return false;
+            }
+            const normalized = value.trim().toLowerCase();
+            return normalized === "" || normalized === "true";
+          },
+        },
       },
 
       /**
-       * Sets date for parsing and display. Format should be `yyyy-mm-dd`.
+       * Sets the date the pane shows, in `yyyy-mm-dd` format, such as `2025-09-20`. Uses today's date when not set. A value that isn't three numbers separated by hyphens throws an error.
        */
       date: { type: String },
 
       /**
-       * Disables the pane.
+       * Turns the pane off. A disabled pane is shown in muted colors and can't be clicked or reached with the keyboard.
        */
       disabled: { type: Boolean, reflect: true },
 
       /**
-       * Sets price for display. Displayed as is.
+       * Sets the price shown below the date, such as `$500`. Shows the text as written, or `--` when the value is empty.
        */
       price: { type: String },
 
       /**
-       * Sets pane state to selected.
+       * Marks the pane as the chosen date by filling it with the highlight color. Screen readers don't currently announce the selected state.
        */
       selected: { type: Boolean, reflect: true },
 
       /**
-       * DEPRECATED - Locks the component to `sm` variant.
+       * Deprecated: Remove `sm`, because it no longer changes the pane.
+       * @deprecated Remove `sm`, because it no longer changes the pane.
        */
       sm: { type: Boolean },
 
       /**
-       * Sets tabindex on the inner button.
+       * Deprecated: Use `tIndex` instead.
+       * Sets the pane's position in the keyboard tab order, but setting the `tabindex` attribute to `0` or higher also makes `<auro-pane>` itself a separate, unlabeled tab stop. A value of `0` isn't currently passed to the inner button.
+       * @deprecated Use `tIndex` instead.
        */
-      tabIndex: { type: Number },
+      tabIndex: { type: Number, attribute: "tabindex" },
+
+      /**
+       * Sets the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). Use it instead of `tabindex`, so keyboard users reach each pane only once.
+       */
+      tIndex: { type: Number, attribute: "tindex" },
     };
   }
 
@@ -98,11 +137,11 @@ export class AuroPane extends LitElement {
   }
 
   /**
-   * This will register this element with the browser.
-   * @param {string} [name="auro-pane"] - The name of the element that you want to register.
+   * Registers the element with the browser under a tag name.
+   * @param {string} [name="auro-pane"] - The tag name to register the element under.
    *
    * @example
-   * AuroPane.register("custom-pane") // this will register this element to <custom-pane/>
+   * AuroPane.register("custom-pane") // registers the element as <custom-pane>
    *
    */
   static register(name = "auro-pane") {
@@ -115,9 +154,10 @@ export class AuroPane extends LitElement {
   }
 
   /**
-   * Internal method to parse the date attribute.
+   * Converts the `date` value, or today's date when it isn't set, to an ISO date string in UTC.
    * @private
-   * @returns {String} ISO formatted date string.
+   * @returns {String} The date as an ISO string.
+   * @throws {Error} If the date isn't three numbers separated by hyphens.
    */
   isoDateString() {
     let date = format(new Date(Date.now()), "yyyy-MM-dd");
@@ -141,10 +181,10 @@ export class AuroPane extends LitElement {
   }
 
   /**
-   * Internal method that determines how to display the price attribute.
+   * Creates the price element, or nothing when `price` isn't set.
    * @private
-   * @param {Object} priceClasses - CSS classes to apply to the price element.
-   * @returns {TemplateResult} Price HTML.
+   * @param {Object} priceClasses - The CSS classes to apply to the price element.
+   * @returns {TemplateResult} The price template, or an empty template when `price` isn't set.
    */
   getPrice(priceClasses) {
     if (this.price !== undefined) {
@@ -161,7 +201,7 @@ export class AuroPane extends LitElement {
   }
 
   /**
-   * Programmatically focuses the component.
+   * Moves focus to the pane's inner `<button>` element. Does nothing when the pane is `disabled`, because a disabled button can't take focus.
    */
   focus() {
     this.renderRoot.querySelector("button").focus();
@@ -215,20 +255,31 @@ export class AuroPane extends LitElement {
       },
     };
 
-    const parsedDate = this.isoDateString();
+    // auro-datetime reads a plain yyyy-mm-dd value as a calendar date, so the
+    // pane shows the same day in every time zone.
+    const dateValue = this.isoDateString().slice(0, "yyyy-mm-dd".length);
+
+    // tIndex wins, including 0. The deprecated tabIndex keeps its old behavior,
+    // which skips 0.
+    let buttonTabIndex;
+    if (Number.isFinite(this.tIndex)) {
+      buttonTabIndex = this.tIndex;
+    } else if (this.tabIndex) {
+      buttonTabIndex = this.tabIndex;
+    }
 
     return html`
       <button
         class="${classMap(variantClasses.button)}"
         ?disabled="${this.disabled}"
-        tabindex="${ifDefined(this.tabIndex ? this.tabIndex : undefined)}"
+        tabindex="${ifDefined(buttonTabIndex)}"
         aria-hidden="${ifDefined(this.ariaHidden ? "true" : undefined)}">
         <span class="${classMap(variantClasses.dayOfTheWeek)}">
-          <${this.datetimeTag} type="weekday" weekday="short" utc="${parsedDate}"></${this.datetimeTag}>
+          <${this.datetimeTag} type="weekday" weekday="short" value="${dateValue}"></${this.datetimeTag}>
         </span>
         <span class="${classMap(variantClasses.date)}">
-          <${this.datetimeTag} type="month" weekday="short" utc="${parsedDate}"></${this.datetimeTag}>
-          <${this.datetimeTag} type="day" utc="${parsedDate}"></${this.datetimeTag}>
+          <${this.datetimeTag} type="month" month="short" value="${dateValue}"></${this.datetimeTag}>
+          <${this.datetimeTag} type="day" value="${dateValue}"></${this.datetimeTag}>
         </span>
         ${this.getPrice(variantClasses.price)}
       </button>

@@ -16,11 +16,11 @@
 
 </auro-accordion>
 
-## Property & Attribute Examples
+## Property and attribute examples
 
-### Aria-Hidden
+### ARIA hidden
 
-Sets `aria-hidden` on the inner button.
+Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. Only a bare `aria-hidden` or a value of `true` (ignoring letter case and surrounding spaces) hides it; any other value, such as `false`, leaves it visible. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/aria-hidden.html) -->
@@ -36,7 +36,7 @@ Sets `aria-hidden` on the inner button.
 
 ### Date
 
-Sets date for parsing and display. Format should be `yyyy-mm-dd`. If no date is provided, the current date will be rendered.
+Sets the date the pane shows, in `yyyy-mm-dd` format, such as `2025-09-20`. Uses today's date when not set. A value that isn't three numbers separated by hyphens throws an error.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/date.html) -->
@@ -52,7 +52,7 @@ Sets date for parsing and display. Format should be `yyyy-mm-dd`. If no date is 
 
 ### Disabled
 
-Disables the pane.
+Turns the pane off. A disabled pane is shown in muted colors and can't be clicked or reached with the keyboard.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/disabled.html) -->
@@ -68,7 +68,7 @@ Disables the pane.
 
 ### Price
 
-Sets price for display. Displayed as is.
+Sets the price shown below the date, such as `$500`. Shows the text as written, or `--` when the value is empty.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/price.html) -->
@@ -84,7 +84,7 @@ Sets price for display. Displayed as is.
 
 ### Selected
 
-Sets pane state to selected.
+Marks the pane as the chosen date by filling it with the highlight color. Screen readers don't currently announce the selected state.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/selected.html) -->
@@ -101,25 +101,13 @@ Sets pane state to selected.
 
 ### Small
 
-<span style="background-color: #ffebee; color: #c62828; padding: 2px 4px; border-radius: 3px; font-size: 0.75em;">DEPRECATED</span> - This attribute is deprecated and will be removed in a future version.
+Deprecated: Remove `sm`, because it no longer changes the pane.
 
-Use the `sm` attribute to render a reduced size version of `auro-pane`.
+### Tab order
 
-<div class="exampleWrapper">
-  <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/small.html) -->
-  <!-- AURO-GENERATED-CONTENT:END -->
-</div>
-<auro-accordion alignRight>
-  <span slot="trigger">See code</span>
+Use `tIndex` to set the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`).
 
-<!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/small.html) -->
-<!-- AURO-GENERATED-CONTENT:END -->
-
-</auro-accordion>
-
-### Tab Index
-
-Sets tabindex on the inner button.
+Deprecated: Use `tIndex` instead of `tabindex`. A `tabindex` of `0` or higher also makes `<auro-pane>` itself a separate, unlabeled tab stop, so keyboard users reach the pane twice.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/tabindex.html) -->
@@ -134,7 +122,7 @@ Sets tabindex on the inner button.
 
 </auro-accordion>
 
-## Method Examples
+## Method examples
 
 ### Focus
 
@@ -156,11 +144,11 @@ Sets focus to the inner button.
 
 </auro-accordion>
 
-## Common Usage Patterns & Functional Examples
+## Common usage patterns
 
-### Date and Price
+### Date and price
 
-All states using both `date` and `price` attributes.
+Shows the default, selected, and disabled states with both `date` and `price` set, plus a long price that uses smaller text.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/date-and-price.html) -->
@@ -175,9 +163,9 @@ All states using both `date` and `price` attributes.
 
 </auro-accordion>
 
-## Restyle Component with CSS Variables
+## Restyle with CSS custom properties
 
-The component may be restyled by changing the values of the following token(s).
+Restyle the pane by changing the values of these CSS custom properties.
 
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->
 <!-- AURO-GENERATED-CONTENT:END -->
