@@ -1,4 +1,5 @@
 import { expect, fixture, html } from "@open-wc/testing";
+import { sendKeys } from "@web/test-runner-commands";
 import "../src/registered";
 
 describe("auro-pane", () => {
@@ -87,6 +88,113 @@ describe("auro-pane", () => {
 
     expect(button.hasAttribute("tabindex")).to.be.false;
     expect(button.hasAttribute("aria-hidden")).to.be.false;
+  });
+
+  // Only "true" (any case, spaces trimmed) or a bare attribute hides the pane.
+  // Every other value falls back to visible.
+  [
+    ["true", true],
+    ["TRUE", true],
+    [" true ", true],
+    ["", true],
+    ["false", false],
+    ["FALSE", false],
+    [" false ", false],
+    ["undefined", false],
+    ["null", false],
+    ["yes", false],
+    ["1", false],
+  ].forEach(([value, hidden]) => {
+    it(`${hidden ? "hides" : "doesn't hide"} the inner button when aria-hidden="${value}"`, async () => {
+      const el = await fixture(html`
+        <auro-pane date="2020-09-09" aria-hidden=${value}></auro-pane>
+      `);
+
+      const button = el.shadowRoot.querySelector("button");
+      expect(el.ariaHidden).to.equal(hidden);
+      if (hidden) {
+        expect(button.getAttribute("aria-hidden")).to.equal("true");
+      } else {
+        expect(button.hasAttribute("aria-hidden")).to.be.false;
+      }
+    });
+  });
+
+  it("hides the inner button when aria-hidden has no value", async () => {
+    const el = await fixture(html`
+      <auro-pane date="2020-09-09" aria-hidden></auro-pane>
+    `);
+
+    const button = el.shadowRoot.querySelector("button");
+    expect(button.getAttribute("aria-hidden")).to.equal("true");
+  });
+
+  it("updates the inner button when aria-hidden changes", async () => {
+    const el = await fixture(html`
+      <auro-pane date="2020-09-09" aria-hidden="true"></auro-pane>
+    `);
+    const button = el.shadowRoot.querySelector("button");
+
+    el.setAttribute("aria-hidden", "undefined");
+    await el.updateComplete;
+    expect(button.hasAttribute("aria-hidden")).to.be.false;
+
+    el.setAttribute("aria-hidden", "");
+    await el.updateComplete;
+    expect(button.getAttribute("aria-hidden")).to.equal("true");
+  });
+
+  [0, -1, 3].forEach((value) => {
+    it(`passes tIndex="${value}" to the inner button`, async () => {
+      const el = await fixture(html`
+        <auro-pane date="2020-09-09" tIndex=${value}></auro-pane>
+      `);
+
+      const button = el.shadowRoot.querySelector("button");
+      expect(button.getAttribute("tabindex")).to.equal(String(value));
+      expect(el.hasAttribute("tabindex")).to.be.false;
+    });
+  });
+
+  it("removes the inner button's tabindex when tIndex is removed", async () => {
+    const el = await fixture(html`
+      <auro-pane date="2020-09-09" tIndex="-1"></auro-pane>
+    `);
+
+    el.removeAttribute("tIndex");
+    await el.updateComplete;
+
+    const button = el.shadowRoot.querySelector("button");
+    expect(button.hasAttribute("tabindex")).to.be.false;
+  });
+
+  it("uses tIndex over the deprecated tabindex", async () => {
+    const el = await fixture(html`
+      <auro-pane date="2020-09-09" tIndex="-1" tabindex="2"></auro-pane>
+    `);
+
+    const button = el.shadowRoot.querySelector("button");
+    expect(button.getAttribute("tabindex")).to.equal("-1");
+  });
+
+  it("is a single tab stop with tIndex=\"0\"", async () => {
+    const wrapper = await fixture(html`
+      <div>
+        <button id="before">Before</button>
+        <auro-pane id="pane" date="2020-09-09" tIndex="0"></auro-pane>
+        <button id="after">After</button>
+      </div>
+    `);
+    const pane = wrapper.querySelector("#pane");
+    const innerButton = pane.shadowRoot.querySelector("button");
+
+    wrapper.querySelector("#before").focus();
+    await sendKeys({ press: "Tab" });
+    expect(document.activeElement).to.equal(pane);
+    expect(pane.shadowRoot.activeElement).to.equal(innerButton);
+
+    await sendKeys({ press: "Tab" });
+    expect(document.activeElement.id).to.equal("after");
   });
 });
 
