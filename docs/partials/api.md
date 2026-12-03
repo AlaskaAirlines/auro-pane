@@ -105,9 +105,7 @@ Deprecated: Remove `sm`, because it no longer changes the pane.
 
 ### Tab order
 
-Use `tIndex` to set the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`).
-
-Deprecated: Use `tIndex` instead of `tabindex`. A `tabindex` of `0` or higher also makes `<auro-pane>` itself a separate, unlabeled tab stop, so keyboard users reach the pane twice.
+Use `tIndex` to set the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). The pane doesn't pass its own `tabindex` to the button.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/tabindex.html) -->
