@@ -19,9 +19,7 @@ A button that shows a date and an optional price, so people can compare and choo
 | disabled   | disabled    |           | boolean |         | Turns the pane off. A disabled pane is shown in muted colors and can't be clicked or reached with the keyboard.                                                                                                                                                                                                                                                                 |
 | price      | price       |           | string  |         | Sets the price shown below the date, such as `$500`. Shows the text as written, or `--` when the value is empty.                                                                                                                                                                                                                                                                |
 | selected   | selected    |           | boolean |         | Marks the pane as the chosen date by filling it with the highlight color. Screen readers don't currently announce the selected state.                                                                                                                                                                                                                                           |
-| tIndex     | tindex      |           | number  |         | Sets the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). Use it instead of `tabindex`, so keyboard users reach each pane only once.                                                                                                                                                                |
-| sm         | sm          |           | boolean |         | Deprecated: Remove `sm`, because it no longer changes the pane.                                                                                                                                                                                                                                                                                                                 |
-| tabIndex   | tabindex    |           | number  |         | Deprecated: Use `tIndex` instead.<br>Sets the pane's position in the keyboard tab order, but setting the `tabindex` attribute to `0` or higher also makes `<auro-pane>` itself a separate, unlabeled tab stop. A value of `0` isn't currently passed to the inner button.                                                                                                       |
+| tIndex     | tindex      |           | number  |         | Sets the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). Use it instead of `tabindex`, which the pane doesn't pass to its button.                                                                                                                                                                  |
 
 ### Methods
 
@@ -161,15 +159,9 @@ Marks the pane as the chosen date by filling it with the highlight color. Screen
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
 
-### Small
-
-Deprecated: Remove `sm`, because it no longer changes the pane.
-
 ### Tab order
 
-Use `tIndex` to set the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`).
-
-Deprecated: Use `tIndex` instead of `tabindex`. A `tabindex` of `0` or higher also makes `<auro-pane>` itself a separate, unlabeled tab stop, so keyboard users reach the pane twice.
+Use `tIndex` to set the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). The pane doesn't pass its own `tabindex` to the button.
 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/tabindex.html) -->
