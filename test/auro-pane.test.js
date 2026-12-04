@@ -66,9 +66,9 @@ describe("auro-pane", () => {
     expect(isPanePricedClassPresent(el)).to.be.true;
   });
 
-  it("sets tabindex and aria-hidden", async () => {
+  it("sets tIndex and aria-hidden", async () => {
     const el = await fixture(html`
-      <auro-pane date="2020-09-09" tabindex="-1" aria-hidden="true"></auro-pane>
+      <auro-pane date="2020-09-09" tIndex="-1" aria-hidden="true"></auro-pane>
     `);
 
     const button = el.shadowRoot.querySelector("button");
@@ -76,13 +76,13 @@ describe("auro-pane", () => {
     expect(button.getAttribute("aria-hidden")).to.equal("true");
   });
 
-  it("removes tabindex and aria-hidden when removed from parent", async () => {
+  it("removes tIndex and aria-hidden when removed from parent", async () => {
     const el = await fixture(html`
-      <auro-pane date="2020-09-09" tabindex="-1" aria-hidden="true"></auro-pane>
+      <auro-pane date="2020-09-09" tIndex="-1" aria-hidden="true"></auro-pane>
     `);
 
     const button = el.shadowRoot.querySelector("button");
-    el.removeAttribute("tabindex");
+    el.removeAttribute("tIndex");
     el.removeAttribute("aria-hidden");
     await el.updateComplete;
 
@@ -168,13 +168,13 @@ describe("auro-pane", () => {
     expect(button.hasAttribute("tabindex")).to.be.false;
   });
 
-  it("uses tIndex over the deprecated tabindex", async () => {
+  it("doesn't pass the host's tabindex to the inner button", async () => {
     const el = await fixture(html`
-      <auro-pane date="2020-09-09" tIndex="-1" tabindex="2"></auro-pane>
+      <auro-pane date="2020-09-09" tabindex="-1"></auro-pane>
     `);
 
     const button = el.shadowRoot.querySelector("button");
-    expect(button.getAttribute("tabindex")).to.equal("-1");
+    expect(button.hasAttribute("tabindex")).to.be.false;
   });
 
   it("is a single tab stop with tIndex=\"0\"", async () => {
