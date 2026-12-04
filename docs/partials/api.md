@@ -99,10 +99,6 @@ Marks the pane as the chosen date by filling it with the highlight color. Screen
 
 </auro-accordion>
 
-### Small
-
-Deprecated: Remove `sm`, because it no longer changes the pane.
-
 ### Tab order
 
 Use `tIndex` to set the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). The pane doesn't pass its own `tabindex` to the button.

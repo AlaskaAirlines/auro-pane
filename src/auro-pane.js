@@ -113,12 +113,6 @@ export class AuroPane extends LitElement {
       selected: { type: Boolean, reflect: true },
 
       /**
-       * Deprecated: Remove `sm`, because it no longer changes the pane.
-       * @deprecated Remove `sm`, because it no longer changes the pane.
-       */
-      sm: { type: Boolean },
-
-      /**
        * Sets the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). Use it instead of `tabindex`, which the pane doesn't pass to its button.
        */
       tIndex: { type: Number, attribute: "tindex" },
