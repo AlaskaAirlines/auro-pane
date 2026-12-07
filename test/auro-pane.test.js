@@ -168,6 +168,37 @@ describe("auro-pane", () => {
     expect(button.hasAttribute("tabindex")).to.be.false;
   });
 
+  // Frameworks that set properties (React 19, Svelte, Vue) pass a quoted
+  // value through as a string, bypassing the attribute converter, so both
+  // forms must behave the same when set directly on the property.
+  [-1, "-1"].forEach((value) => {
+    it(`passes a ${typeof value} tIndex set as a property to the inner button`, async () => {
+      const el = await fixture(html`
+        <auro-pane date="2020-09-09"></auro-pane>
+      `);
+
+      el.tIndex = value;
+      await el.updateComplete;
+
+      const button = el.shadowRoot.querySelector("button");
+      expect(button.getAttribute("tabindex")).to.equal("-1");
+    });
+  });
+
+  [undefined, null].forEach((value) => {
+    it(`doesn't set the inner button's tabindex when the tIndex property is ${value}`, async () => {
+      const el = await fixture(html`
+        <auro-pane date="2020-09-09"></auro-pane>
+      `);
+
+      el.tIndex = value;
+      await el.updateComplete;
+
+      const button = el.shadowRoot.querySelector("button");
+      expect(button.hasAttribute("tabindex")).to.be.false;
+    });
+  });
+
   it("doesn't pass the host's tabindex to the inner button", async () => {
     const el = await fixture(html`
       <auro-pane date="2020-09-09" tabindex="-1"></auro-pane>
