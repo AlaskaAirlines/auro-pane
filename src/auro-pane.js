@@ -248,9 +248,9 @@ export class AuroPane extends LitElement {
     const dateValue = this.isoDateString().slice(0, "yyyy-mm-dd".length);
 
     // Frameworks such as React 19 set tIndex as a property, so it can be a
-    // numeric string like "-1". Convert it the way Lit converts the attribute,
-    // leaving null and undefined unset instead of 0.
-    const tIndex = Number(this.tIndex ?? Number.NaN);
+    // numeric string like "-1". Number() would turn null into 0, so leave
+    // null and undefined unset.
+    const tIndex = this.tIndex == null ? undefined : Number(this.tIndex);
     const buttonTabIndex = Number.isFinite(tIndex) ? tIndex : undefined;
 
     return html`

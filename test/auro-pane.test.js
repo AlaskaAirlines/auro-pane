@@ -186,15 +186,16 @@ describe("auro-pane", () => {
   });
 
   [undefined, null].forEach((value) => {
-    it(`doesn't set the inner button's tabindex when the tIndex property is ${value}`, async () => {
+    it(`removes the inner button's tabindex when the tIndex property changes to ${value}`, async () => {
       const el = await fixture(html`
-        <auro-pane date="2020-09-09"></auro-pane>
+        <auro-pane date="2020-09-09" tindex="-1"></auro-pane>
       `);
+      const button = el.shadowRoot.querySelector("button");
+      expect(button.getAttribute("tabindex")).to.equal("-1");
 
       el.tIndex = value;
       await el.updateComplete;
 
-      const button = el.shadowRoot.querySelector("button");
       expect(button.hasAttribute("tabindex")).to.be.false;
     });
   });
