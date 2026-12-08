@@ -114,6 +114,7 @@ export class AuroPane extends LitElement {
 
       /**
        * Sets the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). Use it instead of `tabindex`, which the pane doesn't pass to its button.
+       * @type {number | `${number}`}
        */
       tIndex: { type: Number, attribute: "tindex" },
     };
@@ -246,9 +247,11 @@ export class AuroPane extends LitElement {
     // pane shows the same day in every time zone.
     const dateValue = this.isoDateString().slice(0, "yyyy-mm-dd".length);
 
-    const buttonTabIndex = Number.isFinite(this.tIndex)
-      ? this.tIndex
-      : undefined;
+    // Frameworks such as React 19 set tIndex as a property, so it can be a
+    // numeric string like "-1". Number() would turn null into 0, so leave
+    // null and undefined unset.
+    const tIndex = this.tIndex == null ? undefined : Number(this.tIndex);
+    const buttonTabIndex = Number.isFinite(tIndex) ? tIndex : undefined;
 
     return html`
       <button
