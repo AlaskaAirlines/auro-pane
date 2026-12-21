@@ -10,16 +10,19 @@ A button that shows a date and an optional price, so people can compare and choo
 - **Marks the chosen date**: Set `selected` to fill the pane with the highlight color.
 - **Turns off dates people can't choose**: Set `disabled` to mute the pane and stop it from being clicked.
 
+**Example:**
+<pre class="language-html"><code class="language-html">&lt;auro-pane date="2025-09-20" price="$500"&gt;&lt;/auro-pane&gt;</code></pre>
+
 ### Properties and attributes
 
-| Properties | Attributes  | Modifiers | Type                  | Default | Description                                                                                                                                                                                                                                                                                                                                                                     |
-| ---------- | ----------- | --------- | --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ariaHidden | aria-hidden |           | boolean               |         | Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. Only a bare `aria-hidden` or a value of `true` (ignoring letter case and surrounding spaces) hides it; any other value, such as `false`, leaves it visible. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce. |
-| date       | date        |           | string                |         | Sets the date the pane shows, in `yyyy-mm-dd` format, such as `2025-09-20`. Uses today's date when not set. A value that isn't three numbers separated by hyphens throws an error.                                                                                                                                                                                              |
-| disabled   | disabled    |           | boolean               |         | Turns the pane off. A disabled pane is shown in muted colors and can't be clicked or reached with the keyboard.                                                                                                                                                                                                                                                                 |
-| price      | price       |           | string                |         | Sets the price shown below the date, such as `$500`. Shows the text as written, or `--` when the value is empty.                                                                                                                                                                                                                                                                |
-| selected   | selected    |           | boolean               |         | Marks the pane as the chosen date by filling it with the highlight color. Screen readers don't currently announce the selected state.                                                                                                                                                                                                                                           |
-| tIndex     | tindex      |           | number \| `${number}` |         | Sets the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). Use it instead of `tabindex`, which the pane doesn't pass to its button.                                                                                                                                                                  |
+| Properties | Attributes  | Modifiers | Type                  | Default | Category | Description                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------- | ----------- | --------- | --------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ariaHidden | aria-hidden |           | boolean               |         | a11y     | Hides the pane from screen readers by setting `aria-hidden="true"` on the inner `<button>` element. Only a bare `aria-hidden` or a value of `true` (ignoring letter case and surrounding spaces) hides it; any other value, such as `false`, leaves it visible. When using it, also set `tIndex="-1"`, so keyboard users can't reach a pane that screen readers don't announce. |
+| tIndex     | tindex      |           | number \| `${number}` |         | a11y     | Sets the pane's position in the keyboard tab order, such as `-1` to skip it when tabbing (the inner `<button>` element's `tabindex`). Use it instead of `tabindex`, which the pane doesn't pass to its button.                                                                                                                                                                  |
+| date       | date        |           | string                |         | behavior | Sets the date the pane shows, in `yyyy-mm-dd` format, such as `2025-09-20`. Uses today's date when not set. A value that isn't three numbers separated by hyphens throws an error.                                                                                                                                                                                              |
+| price      | price       |           | string                |         | behavior | Sets the price shown below the date, such as `$500`. Shows the text as written, or `--` when the value is empty.                                                                                                                                                                                                                                                                |
+| selected   | selected    |           | boolean               |         | behavior | Marks the pane as the chosen date by filling it with the highlight color. Screen readers don't currently announce the selected state.                                                                                                                                                                                                                                           |
+| disabled   | disabled    |           | boolean               |         | ui       | Turns the pane off. A disabled pane is shown in muted colors and can't be clicked or reached with the keyboard.                                                                                                                                                                                                                                                                 |
 
 ### Methods
 
@@ -40,6 +43,8 @@ A button that shows a date and an optional price, so people can compare and choo
 | --ds-auro-pane-price-text-color       | Text color of the price. Doesn't currently apply when the pane is selected or disabled.                            |
 | --ds-auro-pane-price-empty-text-color | Text color of the `--` shown when `price` is empty. Doesn't currently apply when the pane is selected or disabled. |
 <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
+<!-- The below content is automatically added from ./../docs/pages/examples.md -->
 
 ## Basic
 
@@ -53,7 +58,6 @@ A button that shows a date and an optional price, so people can compare and choo
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basicSingle.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basicSingle.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-pane date="2025-09-20"&gt;&lt;/auro-pane&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -74,7 +78,6 @@ Hides the pane from screen readers by setting `aria-hidden="true"` on the inner 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/aria-hidden.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/aria-hidden.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-pane aria-hidden tIndex="-1"&gt;&lt;/auro-pane&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -94,7 +97,6 @@ Sets the date the pane shows, in `yyyy-mm-dd` format, such as `2025-09-20`. Uses
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/date.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/date.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-pane date="2025-09-20"&gt;&lt;/auro-pane&gt;
 &lt;auro-pane&gt;&lt;/auro-pane&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -114,7 +116,6 @@ Turns the pane off. A disabled pane is shown in muted colors and can't be clicke
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/disabled.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/disabled.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-pane date="2025-09-20" price="$500" disabled&gt;&lt;/auro-pane&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -134,7 +135,6 @@ Sets the price shown below the date, such as `$500`. Shows the text as written, 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/price.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/price.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-pane price="$500"&gt;&lt;/auro-pane&gt;
 &lt;auro-pane price=""&gt;&lt;/auro-pane&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -154,7 +154,6 @@ Marks the pane as the chosen date by filling it with the highlight color. Screen
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/selected.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/selected.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-pane selected&gt;&lt;/auro-pane&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -174,7 +173,6 @@ Use `tIndex` to set the pane's position in the keyboard tab order, such as `-1` 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/tabindex.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/tabindex.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-pane date="2025-09-20" tIndex="0"&gt;&lt;/auro-pane&gt;
 &lt;auro-pane date="2025-09-21" tIndex="-1"&gt;&lt;/auro-pane&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -198,14 +196,12 @@ Sets focus to the inner button.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/focus.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/focus.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button id="focusExampleBtn"&gt;Focus pane&lt;/auro-button&gt;
 &lt;br /&gt;
 &lt;auro-pane id="focusExample" date="2025-09-20"&gt;&lt;/auro-pane&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/focus.js) -->
 <!-- The below code snippet is automatically added from ../apiExamples/focus.js -->
-
 <pre class="language-js"><code class="language-js">export function focusExample() {
   const focusExample = document.querySelector("#focusExample");
   const focusExampleBtn = document.querySelector("#focusExampleBtn");
@@ -235,7 +231,6 @@ Shows the default, selected, and disabled states with both `date` and `price` se
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/date-and-price.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/date-and-price.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-pane date="2025-09-20" price="$500"&gt;&lt;/auro-pane&gt;
 &lt;auro-pane date="2025-09-21" price="$501" selected="true"&gt;&lt;/auro-pane&gt;
 &lt;auro-pane date="2025-09-22" price="$480" disabled="true"&gt;&lt;/auro-pane&gt;
@@ -249,7 +244,6 @@ Restyle the pane by changing the values of these CSS custom properties.
 
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->
 <!-- The below code snippet is automatically added from ./../src/styles/tokens.scss -->
-
 <pre class="language-scss"><code class="language-scss">@use "@aurodesignsystem/design-tokens/dist/themes/alaska/SCSSVariables--alaska" as v;
 &#10;:host {
   --ds-auro-pane-border-color: var(--ds-basic-color-border-subtle, #{v.$ds-basic-color-border-subtle});
@@ -260,4 +254,5 @@ Restyle the pane by changing the values of these CSS custom properties.
   --ds-auro-pane-price-text-color: var(--ds-advanced-color-shared-text-accent, #{v.$ds-advanced-color-shared-text-accent});
   --ds-auro-pane-price-empty-text-color: var(--ds-basic-color-texticon-muted, #{v.$ds-basic-color-texticon-muted});
 }</code></pre>
+<!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:END -->
